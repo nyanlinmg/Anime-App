@@ -1,0 +1,14 @@
+
+Homepage: Netflix + AniList
+Anime detail page: MyAnimeList + TMDB
+Streaming page: Crunchyroll
+User profile: AniList
+Watchlist: AniList
+Search: MyAnimeList
+Recommendations: Anime-Planet
+
+-> prisma ORM
+-> db postgreSQL
+-> API (jikan)
+-> lucid (icons)
+-> shadcn (ui design)
