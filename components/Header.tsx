@@ -1,0 +1,116 @@
+
+import Link from "next/link";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
+import { MenuIcon, TvMinimalPlayIcon } from "lucide-react";
+import { Button } from "./ui/button";
+import AuthButton from "./AuthButton";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader, SheetFooter, SheetClose } from "./ui/sheet";
+
+export default function Header() {
+  return (
+    <header className="border-b w-full bg-mist-800 border-b-gray-600">
+      <div className="w-full flex h-18 text-green-500 items-center justify-between px-6">
+        <Link href="/" className="text-3xl hover:text-white transition flex items-center gap-2 font-bold">
+            <TvMinimalPlayIcon size={26} />
+            Anime HUB
+        </Link>
+
+        <NavigationMenu className="hidden lg:flex">
+          <NavigationMenuList className="gap-8">
+            <NavigationMenuItem className="text-lg hover:animate-bounce">
+              <Link href="/">Home</Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem className="text-lg hover:animate-bounce">
+              <Link href="/">Profile</Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem className="text-lg hover:animate-bounce">
+              <Link href="/">Browse</Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem className="text-lg hover:animate-bounce">
+              <Link href="/">Genres</Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem className="text-lg hover:animate-bounce">
+              <Link href="/">Characters</Link>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+
+        <div className="flex items-center">
+            <AuthButton />
+
+            <Sheet>
+              <SheetTrigger asChild className="lg:hidden">
+                <Button
+                  variant="default"
+                  size="icon-lg"
+                  className="px-6 cursor-pointer hover:text-green-500"
+                >
+                  <MenuIcon className="size-5" />
+                </Button>
+              </SheetTrigger>
+
+              <SheetContent side="left" className="bg-mist-800 text-green-500 border-gray-600">
+                <SheetHeader className="border-b border-b-gray-500">
+                  <SheetTitle className="text-green-500 flex text-xl items-center gap-2">
+                    <TvMinimalPlayIcon size={28} />
+                    Anime HUB
+                  </SheetTitle>
+                </SheetHeader>
+
+                <nav className="flex flex-col gap-4 mt-6 px-4 text-lg">
+                    <SheetClose asChild>
+                      <Link href="/" className="hover:text-white hover:animate-bounce transition px-2 py-1">
+                        Home
+                      </Link>
+                    </SheetClose>
+
+                    <SheetClose asChild>
+                      <Link href="/profile" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                        Profile
+                      </Link>
+                    </SheetClose>
+
+                    <SheetClose asChild>
+                      <Link href="/browse" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                        Browse
+                      </Link>
+                    </SheetClose>
+
+                    <SheetClose asChild>
+                      <Link href="/genres" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                        Genres
+                      </Link>
+                    </SheetClose>
+
+                    <SheetClose asChild>
+                      <Link href="/characters" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                        Characters
+                      </Link>
+                    </SheetClose>
+                  </nav>
+
+                  <div className="flex flex-col gap-3 px-5 mt-3 border-b border-b-gray-500 pb-6">
+                    <Button variant="default" className="px-5 w-full cursor-pointer bg-gray-600 text-white hover:text-green-500 py-5 ">
+                        <p className="text-xl">Log in</p>
+                    </Button>
+
+                    <Button variant="default" className="px-5 text-white hover:text-green-500 py-6 cursor-pointer">
+                        <p className="text-xl">Sign up</p>
+                    </Button>
+                  </div>
+                
+              </SheetContent>
+            </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
