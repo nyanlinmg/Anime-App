@@ -31,12 +31,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body>
+      <body className="bg-black text-white">
           <Header />
 
-          <main>
-              <section className="p-4 bg-background text-foreground">{children}</section>
-          </main>
+          <main>{children}</main>
       </body>
     </html>
   );

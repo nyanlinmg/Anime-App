@@ -1,5 +1,7 @@
+"use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -11,10 +13,24 @@ import AuthButton from "./AuthButton";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader, SheetFooter, SheetClose } from "./ui/sheet";
 
 export default function Header() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      router.refresh();
+    }
+  };
+
   return (
     <header className="border-b w-full bg-mist-800 border-b-gray-600">
       <div className="w-full flex h-18 text-green-500 items-center justify-between px-6">
-        <Link href="/" className="text-3xl hover:text-white transition flex items-center gap-2 font-bold">
+        <Link
+          href="/"
+          onClick={handleLogoClick}
+          className="text-3xl hover:text-white transition flex items-center gap-2 font-bold"
+        >
             <TvMinimalPlayIcon size={26} />
             Anime HUB
         </Link>
@@ -22,7 +38,7 @@ export default function Header() {
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList className="gap-8">
             <NavigationMenuItem className="text-lg hover:animate-bounce">
-              <Link href="/">Home</Link>
+              <Link href="/" onClick={handleLogoClick}>Home</Link>
             </NavigationMenuItem>
 
             <NavigationMenuItem className="text-lg hover:animate-bounce">
