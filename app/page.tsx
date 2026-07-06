@@ -1,13 +1,13 @@
 import Anime from "@/components/Anime";
 import HeroSection from "@/components/HeroSection";
+import { Button } from "@/components/ui/button";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import {getRandomTrendingBanner} from "@/lib/anilist"
 import { getPopularNow } from "@/services/jikan";
 
 export default async function Home() {
   const trending = await getRandomTrendingBanner();
 
-  // Falls back to a local image in /public if AniList has no
-  // banner available or the request fails.
   const imageSrc = trending?.bannerImage ?? "/hero-anime.jpg";
 
   const subtitle = trending
@@ -16,9 +16,11 @@ export default async function Home() {
 
   const popularAnime = await getPopularNow();
 
-  const uniqueAnime = Array.from(
+  const uniquePopularAnime = Array.from(
     new Map(popularAnime.map(anime => [anime.mal_id, anime])).values()
   );
+
+  console.log(uniquePopularAnime);
 
   return (
     <div>
@@ -28,10 +30,30 @@ export default async function Home() {
         subtitle={subtitle}
       />
 
-      <div className="grid grid-cols-1 py-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 text-center mt-3 gap-4 px-5">
-        {uniqueAnime?.map(anime => (
-            <Anime key={anime?.mal_id} anime={anime} />
-        ))}
+      <div className="relative px-18 py-20">
+        <div className="flex items-center justify-between">
+          <h1 className="bg-linear-to-r text-2xl font-bold from-green-600 to-purple-500 font-serif bg-clip-text text-transparent mb-6">Popular This Season</h1>
+
+          <Button size="lg" variant="default" className="px-4 text-md border border-emerald-500  cursor-pointer bg-linear-to-r from-green-600 to-purple-500 font-serif bg-clip-text hover:scale-104 text-transparent hover:border hover:border-purple-400" title="view more">
+            View All
+          </Button>
+        </div>
+        <Carousel opts={{ align: "start", loop: true }}>
+          <CarouselContent className="-ml-4">
+            {uniquePopularAnime?.map(anime => (
+              <CarouselItem
+                key={anime?.mal_id}
+                className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+              >
+                <div className="transition-transform duration-300 hover:scale-103 relative py-5 px-2">
+                  <Anime anime={anime} />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="bg-gray-700" />
+          <CarouselNext className="bg-gray-700" />
+        </Carousel>
       </div>
       
     </div>

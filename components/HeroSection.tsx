@@ -51,7 +51,6 @@ export default function HeroSection({
 
   return (
     <section className="relative flex border-b-2 border-b-gray-500 h-120 w-full items-center overflow-hidden sm:aspect-16/7 sm:h-auto sm:max-h-162.5 lg:aspect-16/6">
-      {/* Background image — falls back to a local image if this URL fails to load */}
       <Image
         src={src}
         alt=""
