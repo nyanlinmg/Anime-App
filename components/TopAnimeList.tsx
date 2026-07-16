@@ -70,7 +70,7 @@ export default function TopAnimeList({animeList}: {animeList: AnimeType[]}) {
                                 # {start + index + 1}
                             </div>
 
-                            <div className="w-full flex gap-4 border">
+                            <div className="w-full flex gap-4">
                                 <div className="w-20 h-25">
                                     <img src={anime?.images?.jpg?.image_url} alt="image" className="w-full h-full" />
                                 </div>
@@ -88,7 +88,7 @@ export default function TopAnimeList({animeList}: {animeList: AnimeType[]}) {
                                 </div>
                             </div>
 
-                            <div className="border w-full h-20 px-5 py-3 flex justify-between items-center">
+                            <div className=" w-full h-20 px-5 py-3 flex justify-between items-center">
                                 <div>
                                     <p>#Score : <small>{anime?.score}</small></p>
                                     <p>#Users : <small>{anime?.favorites}</small></p>

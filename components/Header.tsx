@@ -37,23 +37,23 @@ export default function Header() {
 
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList className="gap-8">
-            <NavigationMenuItem className="text-lg hover:animate-bounce">
+            <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
               <Link href="/" onClick={handleLogoClick}>Home</Link>
             </NavigationMenuItem>
 
-            <NavigationMenuItem className="text-lg hover:animate-bounce">
+            <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
               <Link href="/">Profile</Link>
             </NavigationMenuItem>
 
-            <NavigationMenuItem className="text-lg hover:animate-bounce">
+            <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
               <Link href="/">Browse</Link>
             </NavigationMenuItem>
 
-            <NavigationMenuItem className="text-lg hover:animate-bounce">
+            <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
               <Link href="/">Genres</Link>
             </NavigationMenuItem>
 
-            <NavigationMenuItem className="text-lg hover:animate-bounce">
+            <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
               <Link href="/">Characters</Link>
             </NavigationMenuItem>
           </NavigationMenuList>
@@ -83,31 +83,31 @@ export default function Header() {
 
                 <nav className="flex flex-col gap-4 mt-6 px-4 text-lg">
                     <SheetClose asChild>
-                      <Link href="/" className="hover:text-white hover:animate-bounce transition px-2 py-1">
+                      <Link href="/" className="hover:text-white hover:scale-103 transition px-2 py-1">
                         Home
                       </Link>
                     </SheetClose>
 
                     <SheetClose asChild>
-                      <Link href="/profile" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                      <Link href="/profile" className="hover:text-white transition hover:scale-103 px-2 py-1">
                         Profile
                       </Link>
                     </SheetClose>
 
                     <SheetClose asChild>
-                      <Link href="/browse" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                      <Link href="/browse" className="hover:text-white transition hover:scale-103 px-2 py-1">
                         Browse
                       </Link>
                     </SheetClose>
 
                     <SheetClose asChild>
-                      <Link href="/genres" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                      <Link href="/genres" className="hover:text-white transition hover:scale-103 px-2 py-1">
                         Genres
                       </Link>
                     </SheetClose>
 
                     <SheetClose asChild>
-                      <Link href="/characters" className="hover:text-white transition hover:animate-bounce px-2 py-1">
+                      <Link href="/characters" className="hover:text-white transition hover:scale-103 px-2 py-1">
                         Characters
                       </Link>
                     </SheetClose>

@@ -1,10 +1,28 @@
-import { AnimeType } from "@/types/global";
+import { AnimeType, MangaType } from "@/types/global";
 import next from "next";
 
 const BASE_URL = "https://api.jikan.moe/v4";
 
 interface JikanResponse {
     data: AnimeType[]
+}
+
+export async function getTopManga() : Promise<MangaType[]> {
+    try{
+        const res = await fetch(`${BASE_URL}/top/manga`, {
+            next: {revalidate: 3600}
+        });
+
+        if(!res.ok) {
+            return [];
+        }
+
+        const {data} = await res.json();
+
+        return data;
+    }catch {
+        return [];
+    }
 }
 
 export async function getTopAnime() : Promise<AnimeType[]> {

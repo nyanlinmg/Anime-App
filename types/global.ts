@@ -44,3 +44,32 @@ export type OtherJikanType = {
     name: string,
     url: string
 }
+
+export type MangaType = {
+    mal_id : string,
+    url: string,
+    images : {
+        jpg : {
+            image_url : string
+        },
+        webp : {
+            image_url : string
+        }
+    },
+    approved : boolean,
+    title_english : string,
+    title_japanese : string,
+    type: string,
+    chapters : string,
+    volumes : string,
+    status: string,
+    publishing: boolean,
+    score: string,
+    rank: string,
+    popularity: string,
+    favorites : string,
+    synopsis : string,
+    background : string,
+    authors : OtherJikanType[],
+    genres : OtherJikanType[]
+}
