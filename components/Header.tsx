@@ -11,6 +11,7 @@ import { MenuIcon, TvMinimalPlayIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import AuthButton from "./AuthButton";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader, SheetFooter, SheetClose } from "./ui/sheet";
+import DrawerAuthBotton from "./DrawerAuthButton";
 
 export default function Header() {
   const pathname = usePathname();
@@ -113,16 +114,8 @@ export default function Header() {
                     </SheetClose>
                   </nav>
 
-                  <div className="flex flex-col gap-3 px-5 mt-3 border-b border-b-gray-500 pb-6">
-                    <Button variant="default" className="px-5 w-full cursor-pointer bg-gray-600 text-white hover:text-green-500 py-5 ">
-                        <p className="text-xl">Log in</p>
-                    </Button>
-
-                    <Button variant="default" className="px-5 text-white hover:text-green-500 py-6 cursor-pointer">
-                        <p className="text-xl">Sign up</p>
-                    </Button>
-                  </div>
-                
+                  <DrawerAuthBotton />
+                  
               </SheetContent>
             </Sheet>
         </div>
