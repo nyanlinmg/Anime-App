@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 import Header from "@/components/Header";
+import { AppProvider } from "@/provider/AppProvider";
 
 export default function RootLayout({
   children,
@@ -32,9 +33,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="bg-black text-white">
-          <Header />
-
-          <main>{children}</main>
+          <AppProvider>
+              <Header />
+              <main>{children}</main>
+          </AppProvider>
       </body>
     </html>
   );

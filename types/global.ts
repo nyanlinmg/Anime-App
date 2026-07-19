@@ -73,3 +73,10 @@ export type MangaType = {
     authors : OtherJikanType[],
     genres : OtherJikanType[]
 }
+
+export type UserType = {
+    name: string,
+    username: string,
+    email: string,
+    password: string
+}
