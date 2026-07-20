@@ -12,10 +12,12 @@ import { Button } from "./ui/button";
 import AuthButton from "./AuthButton";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader, SheetFooter, SheetClose } from "./ui/sheet";
 import DrawerAuthBotton from "./DrawerAuthButton";
+import { useApp } from "@/provider/AppProvider";
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const {auth, setAuth} = useApp();
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname === "/") {
@@ -42,9 +44,11 @@ export default function Header() {
               <Link href="/" onClick={handleLogoClick}>Home</Link>
             </NavigationMenuItem>
 
-            <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
-              <Link href="/">Profile</Link>
-            </NavigationMenuItem>
+            {auth &&
+              <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
+                <Link href="/">Profile</Link>
+              </NavigationMenuItem>
+            }
 
             <NavigationMenuItem className="text-lg hover:-translate-y-1.5 hover:text-white transition">
               <Link href="/">Browse</Link>
@@ -61,7 +65,7 @@ export default function Header() {
         </NavigationMenu>
 
         <div className="flex items-center">
-            <AuthButton />
+            {!auth && <AuthButton />}
 
             <Sheet>
               <SheetTrigger asChild className="lg:hidden">
@@ -89,11 +93,13 @@ export default function Header() {
                       </Link>
                     </SheetClose>
 
-                    <SheetClose asChild>
-                      <Link href="/profile" className="hover:text-white transition hover:scale-103 px-2 py-1">
-                        Profile
-                      </Link>
-                    </SheetClose>
+                    {auth && 
+                      <SheetClose asChild>
+                        <Link href="/profile" className="hover:text-white transition hover:scale-103 px-2 py-1">
+                          Profile
+                        </Link>
+                      </SheetClose>
+                    }
 
                     <SheetClose asChild>
                       <Link href="/browse" className="hover:text-white transition hover:scale-103 px-2 py-1">
@@ -114,7 +120,7 @@ export default function Header() {
                     </SheetClose>
                   </nav>
 
-                  <DrawerAuthBotton />
+                  {!auth && <DrawerAuthBotton />}
                   
               </SheetContent>
             </Sheet>

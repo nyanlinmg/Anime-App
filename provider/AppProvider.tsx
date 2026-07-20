@@ -25,10 +25,12 @@ export function AppProvider({children} : {children: ReactNode}) {
     const [auth, setAuth] = useState<User>(null);
     const [authLoading, setAuthLoading] = useState(true);
     const [queryClient] = useState(() => new QueryClient());
+    console.log(auth);
 
     useEffect(() => {
         async function verifyUser() {
             const token = localStorage.getItem("token");
+            console.log(token);
 
             if(!token) {
                 setAuthLoading(false);
@@ -36,7 +38,7 @@ export function AppProvider({children} : {children: ReactNode}) {
             }
 
             try {
-                const user = await apiClient("/api/user/verify", {
+                const user = await apiClient("/api/users/verify", {
                     method: 'GET'
                 });
 

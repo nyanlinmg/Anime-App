@@ -11,7 +11,7 @@ export const apiClient = async (endpoint: string, options: RequestOptions = {}) 
         method: options.method || 'GET',
         headers: {
             'Content-type': 'application/json',
-            ...(token ? {Authrization: `Bearer ${token}`} : {}),
+            ...(token ? {Authorization: `Bearer ${token}`} : {}),
         },
         body: options.body ? JSON.stringify(options.body) : undefined
     });
