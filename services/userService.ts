@@ -9,7 +9,7 @@ export interface LoginCredentials {
 }
 
 export const loginUserApi = async ({email, password} : LoginCredentials ) : Promise<{user: UserType; token: string}> => {
-    return apiClient('api/auth/login', {
+    return apiClient('/api/auth/login', {
         method: 'POST',
         body: {email, password}
     })

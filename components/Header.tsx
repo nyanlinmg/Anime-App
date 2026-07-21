@@ -26,6 +26,15 @@ export default function Header() {
     }
   };
 
+  const handleLogOut = () => {
+      if(window.confirm("Do you really want to logout ? 🥲")){
+        setAuth(null);
+        localStorage.removeItem('token');
+        router.refresh();
+        window.alert("finished.....");
+      }
+  }
+
   return (
     <header className="border-b w-full bg-mist-800 border-b-gray-600">
       <div className="w-full flex h-18 text-green-500 items-center justify-between px-6">
@@ -66,6 +75,12 @@ export default function Header() {
 
         <div className="flex items-center">
             {!auth && <AuthButton />}
+
+            {auth && 
+              <Button onClick={handleLogOut} className="me-2 hidden lg:block cursor-pointer" variant="destructive">
+                  Log out
+              </Button>
+            }
 
             <Sheet>
               <SheetTrigger asChild className="lg:hidden">
@@ -120,7 +135,12 @@ export default function Header() {
                     </SheetClose>
                   </nav>
 
-                  {!auth && <DrawerAuthBotton />}
+                  {!auth ? 
+                    <DrawerAuthBotton /> : 
+                    <Button onClick={handleLogOut} className="cursor-pointer mx-5 py-5 border-2 font-bold text-lg border-red-900" variant="destructive">
+                        Log out
+                    </Button>
+                  }
                   
               </SheetContent>
             </Sheet>
