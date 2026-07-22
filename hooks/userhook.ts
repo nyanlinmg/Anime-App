@@ -2,8 +2,17 @@
 
 import { useRouter } from "next/navigation"
 import {useMutation, useQueryClient} from "@tanstack/react-query";
-import { LoginCredentials, loginUserApi } from "@/services/userService";
+import { LoginCredentials, loginUserApi, RegisterCredentials, registerUserApi } from "@/services/userService";
 import { useApp } from "@/provider/AppProvider";
+
+export const useRegisterUser = () => {
+    const router = useRouter();
+    const queryClient = useQueryClient();
+    
+    const mutation = useMutation({
+        mutationFn: ({name, email, username, password, image} : RegisterCredentials) => registerUserApi({name, email, username, password, image}),
+    });
+}
 
 export const useLoginUser = () => {
     const router = useRouter();
