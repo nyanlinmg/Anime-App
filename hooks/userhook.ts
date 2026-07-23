@@ -1,9 +1,24 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import {useMutation, useQueryClient} from "@tanstack/react-query";
-import { LoginCredentials, loginUserApi, RegisterCredentials, registerUserApi } from "@/services/userService";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import { getUserApi, LoginCredentials, loginUserApi, RegisterCredentials, registerUserApi } from "@/services/userService";
 import { useApp } from "@/provider/AppProvider";
+import { handleSuccess } from "@/lib/updateQueryClient";
+
+export const useGetUser = () => {
+    const {
+        data: users,
+        isLoading: isLoadingUsers,
+        error: usersError,
+        refetch: refetchUsers
+    } = useQuery({
+        queryKey: ['users'],
+        queryFn: () => getUserApi()
+    });
+
+    return {users, isLoadingUsers, usersError, refetchUsers}
+}
 
 export const useRegisterUser = () => {
     const router = useRouter();
@@ -11,7 +26,18 @@ export const useRegisterUser = () => {
     
     const mutation = useMutation({
         mutationFn: ({name, email, username, password, image} : RegisterCredentials) => registerUserApi({name, email, username, password, image}),
+        onSuccess : () => {
+            handleSuccess(queryClient);
+            setTimeout(() => {
+                router.push('/');
+            }, 1000)
+        },
+        onError : (error: Error) => {
+            console.log(error.message);
+        }
     });
+
+    return mutation;
 }
 
 export const useLoginUser = () => {

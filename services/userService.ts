@@ -16,6 +16,10 @@ export interface RegisterCredentials {
     image?: string
 }
 
+export const getUserApi = async () : Promise<UserType> => {
+    return apiClient('/api/users/getUser');
+}
+
 export const registerUserApi = async ({name, email, username, password, image} : RegisterCredentials) : Promise<UserType | any> => {
     return apiClient('/api/auth/register', {
         method: 'POST',
