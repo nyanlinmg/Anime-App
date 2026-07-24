@@ -12,20 +12,20 @@ export async function POST(req: NextRequest) {
         }
 
         if(password.length < 8) {
-            return NextResponse.json({message: "Password must be at least 8 characters"});
+            return NextResponse.json({message: "Password must be at least 8 characters"}, {status: 400});
         }
 
         const checkUser = await prisma.user.findUnique({
-            where: email
+            where: { email }
         });
 
         if(checkUser) {
-            return NextResponse.json({message: "Email is already in use"});
+            return NextResponse.json({message: "Email is already in use"}, {status: 400});
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const data = await prisma.user.create({
+        const newUser = await prisma.user.create({
             data: {
                 name,
                 email,
@@ -34,6 +34,9 @@ export async function POST(req: NextRequest) {
                 image: image || null 
             }
         })
+
+        const response = NextResponse.json({newUser}, {status: 200});
+        return response;
 
     } catch {
         return NextResponse.json({message: "something went wrong"}, {status: 500});

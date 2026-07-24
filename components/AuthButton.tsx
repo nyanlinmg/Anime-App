@@ -15,9 +15,11 @@ export default function AuthButton() {
                 </Button>
             </Link>
 
-            <Button variant="default" size="lg"className="px-5 cursor-pointer text-md text-white hover:text-green-500 me-3 py-2 hover:scale-110 transition">
+            <Link href="/register">
+                <Button variant="default" size="lg"className="px-5 cursor-pointer text-md text-white hover:text-green-500 me-3 py-2 hover:scale-110 transition">
                 Sign up
-            </Button>
+                </Button>
+            </Link>
         </div>
     )
 }

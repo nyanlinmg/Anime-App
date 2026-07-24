@@ -1,6 +1,6 @@
 "use client"
 
-import { useRegisterUser } from "@/hooks/userhook";
+import { useGetUser, useRegisterUser } from "@/hooks/userhook";
 import { read } from "fs";
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
@@ -50,6 +50,9 @@ export default function RegisterForm() {
         reader.readAsDataURL(file);
     }
 
+    const { users } = useGetUser();
+    console.log(users);
+
     return (
         <div className="max-w-120 m-auto">
             <Card className="max-w-lg m-auto bg-mist-900 mt-15 border border-gray-600 mb-6">
@@ -62,15 +65,15 @@ export default function RegisterForm() {
                     {isSuccess && 
                         <Alert className="max-w-md m-auto mt-3 bg-mist-800 border border-green-500 py-3 font-bold font-mono text-green-500">
                             <AlertCircleIcon />
-                            <AlertTitle>Login Success</AlertTitle>
-                            <AlertDescription className="text-green-500">Successfully logged in</AlertDescription>
+                            <AlertTitle>Register Success</AlertTitle>
+                            <AlertDescription className="text-green-500">Created an account successfully</AlertDescription>
                         </Alert>
                     }
 
                     {isError && 
                         <Alert variant="destructive" className="max-w-md m-auto mt-3 bg-mist-800 border border-red-500 py-3 font-bold font-mono">
                             <AlertCircleIcon />
-                            <AlertTitle>Login Failed</AlertTitle>
+                            <AlertTitle>Register Failed</AlertTitle>
                             <AlertDescription>{error?.message}</AlertDescription>
                         </Alert>
                     }

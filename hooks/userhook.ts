@@ -26,10 +26,10 @@ export const useRegisterUser = () => {
     
     const mutation = useMutation({
         mutationFn: ({name, email, username, password, image} : RegisterCredentials) => registerUserApi({name, email, username, password, image}),
-        onSuccess : () => {
+        onSuccess : (data) => {
             handleSuccess(queryClient);
             setTimeout(() => {
-                router.push('/');
+                router.push('/login');
             }, 1000)
         },
         onError : (error: Error) => {

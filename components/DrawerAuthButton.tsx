@@ -14,9 +14,13 @@ export default function DrawerAuthBotton() {
                 </Link>
             </SheetClose>
 
-            <Button variant="default" className="px-5 text-white hover:text-green-500 py-6 cursor-pointer">
-                <p className="text-xl">Sign up</p>
-            </Button>
+            <SheetClose asChild>
+                <Link href="/register">
+                    <Button variant="default" className="px-5 w-full text-white hover:text-green-500 py-6 cursor-pointer">
+                        <p className="text-xl">Sign up</p>
+                    </Button>
+                </Link>
+            </SheetClose>
         </div>
     )
 }
