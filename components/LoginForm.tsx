@@ -7,7 +7,7 @@ import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { useLoginUser } from "@/hooks/userhook";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
-import { AlertCircleIcon } from "lucide-react";
+import { AlertCircleIcon, Loader2 } from "lucide-react";
 
 export default function LoginForm() {
     const [ email, setEmail ] = useState<string>("");
@@ -97,7 +97,14 @@ export default function LoginForm() {
                                 disabled={isPending}
                                 className="w-full cursor-pointer py-5 hover:bg-mist-200 hover:text-black text-lg transition"
                             >
-                                Logins
+                                {isPending ? (
+                                    <>
+                                        <Loader2 className="h-5 w-5 animate-spin" />
+                                        Logging in
+                                    </>
+                                ) : (
+                                    "Login"
+                                )}
                             </Button>
 
                             <Button
