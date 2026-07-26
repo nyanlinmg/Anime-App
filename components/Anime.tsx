@@ -4,6 +4,19 @@ import { AnimeType } from "@/types/global";
 import Image from "next/image";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import Link, { useLinkStatus } from "next/link";
+
+function LinkLoadingOverlay() {
+    const { pending } = useLinkStatus();
+
+    if (!pending) return null;
+
+    return (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-lg z-10">
+            <span className="text-white text-sm">Loading...</span>
+        </div>
+    );
+}
 
 export default function Anime({anime} : {anime: AnimeType}) {
     const isSmallScreen = useMediaQuery("(max-width: 640px)");
@@ -11,14 +24,18 @@ export default function Anime({anime} : {anime: AnimeType}) {
     return (
         <HoverCard openDelay={150} closeDelay={150}>
             <HoverCardTrigger asChild>
-                <div className=" w-80 sm:w-full m-auto overflow-hidden cursor-pointer">
-                    <img className="w-full rounded-lg h-85 sm:h-75 md:h-70 aspect-3/3" src={anime?.images?.jpg?.image_url} alt={anime?.title_english} />
-                    
-                    <div className="mt-2 px-3">
-                        <p className="text-lg">{anime?.title_english}</p>
-                        <small className="text-xs text-gray-400">{anime?.title_japanese}</small>
+                <Link href={`/anime/${anime?.mal_id}`}>
+                    <div className=" w-80 sm:w-full m-auto overflow-hidden cursor-pointer">
+                        <img className="w-full rounded-lg h-85 sm:h-75 md:h-70 aspect-3/3" src={anime?.images?.jpg?.image_url} alt={anime?.title_english} />
+                        
+                        <div className="mt-2 px-3">
+                            <p className="text-lg">{anime?.title_english}</p>
+                            <small className="text-xs text-gray-400">{anime?.title_japanese}</small>
+                        </div>
+
+                        <LinkLoadingOverlay />
                     </div>
-                </div>
+                </Link>
             </HoverCardTrigger>
 
             <HoverCardContent

@@ -3,7 +3,8 @@ export type AnimeType = {
     url: string,
     images: {
         jpg: {
-            image_url: string
+            image_url: string,
+            large_image_url: string
         },
         webp: {
             image_url: string
@@ -50,7 +51,8 @@ export type MangaType = {
     url: string,
     images : {
         jpg : {
-            image_url : string
+            image_url : string,
+            large_image_url : string
         },
         webp : {
             image_url : string

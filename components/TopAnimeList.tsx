@@ -90,17 +90,17 @@ export default function TopAnimeList({animeList}: {animeList: AnimeType[]}) {
 
                             <div className=" w-full h-20 px-5 py-3 flex justify-between items-center">
                                 <div>
-                                    <p>#Score : <small>{anime?.score}</small></p>
-                                    <p>#Users : <small>{anime?.favorites}</small></p>
+                                    <p>#Score : <small>{anime?.score ?? "N/A"}</small></p>
+                                    <p>#Users : <small>{anime?.favorites ?? "N/A"}</small></p>
                                 </div>
 
                                 <div>
-                                    <p>{anime?.type === "TV" ? anime?.type + " Show" : anime?.type}</p>
-                                    <p>{anime?.type === "TV" ? anime?.episodes + " episodes" : anime?.episodes}</p>
+                                    <p>{anime?.type === "TV" ? anime?.type + " Show" : anime?.type} {!anime?.type && "N/A"}</p>
+                                    <p>{anime?.type === "TV" ? anime?.episodes + " episodes" : anime?.episodes} {!anime?.episodes && "N/A"}</p>
                                 </div>
 
                                 <div>
-                                    <p>{anime?.season} {anime?.year}</p>
+                                    <p>{anime?.season ?? " - "} {anime?.year ?? " - "}</p>
                                     <p>{anime?.airing ? anime?.status : "Finished Airing"}</p>
                                 </div>
                             </div>

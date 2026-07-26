@@ -7,6 +7,25 @@ interface JikanResponse {
     data: AnimeType[]
 }
 
+export async function getAnimeDetail(id: number) : Promise<AnimeType | null> {
+    try {
+        const res = await fetch(`${BASE_URL}/anime/${id}/full`, {
+            method: 'GET',
+            next: {revalidate: 3600}
+        });
+
+        if(!res.ok) {
+            return null;
+        }
+
+        const {data} = await res.json();
+
+        return data;
+    } catch {
+        return null;
+    }
+}
+
 export async function getTopManga() : Promise<MangaType[]> {
     try{
         const res = await fetch(`${BASE_URL}/top/manga`, {
