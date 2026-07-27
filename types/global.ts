@@ -20,9 +20,24 @@ export type AnimeType = {
     episodes: string,
     status: string,
     airing: string,
+    source: string,
+    background: string,
     aired: {
         from: string,
         to: string,
+        prop: {
+            from : {
+                day: number,
+                month: number,
+                year : number
+            },
+            to: {
+                day: number,
+                month: number,
+                year: number
+            },
+            string: string
+        }
     },
     duration: string,
     members: string,
@@ -56,6 +71,23 @@ export type MangaType = {
         },
         webp : {
             image_url : string
+        }
+    },
+    aired: {
+        from: string,
+        to: string,
+        prop: {
+            from : {
+                day: number,
+                month: number,
+                year : number
+            },
+            to: {
+                day: number,
+                month: number,
+                year: number
+            },
+            string: string
         }
     },
     approved : boolean,
