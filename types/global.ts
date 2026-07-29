@@ -12,7 +12,8 @@ export type AnimeType = {
     },
     trailer: {
         youtube_id: string,
-        url: string
+        url: string,
+        embed_url: string
     },
     title_english: string,
     title_japanese: string,
@@ -22,6 +23,12 @@ export type AnimeType = {
     airing: string,
     source: string,
     background: string,
+    theme: {
+        openings: string[],
+        endings: string[]
+    },
+    demographics: OtherJikanType[],
+    themes: OtherJikanType[],
     aired: {
         from: string,
         to: string,
@@ -40,6 +47,7 @@ export type AnimeType = {
         }
     },
     duration: string,
+    rtelations: relationType[],
     members: string,
     favorites: string,
     rating: string,
@@ -52,6 +60,11 @@ export type AnimeType = {
     producers: OtherJikanType[],
     studios: OtherJikanType[],
     genres: OtherJikanType[]
+}
+
+export type relationType = {
+    "relation" : string,
+    "entry" : OtherJikanType[]
 }
 
 export type OtherJikanType = {

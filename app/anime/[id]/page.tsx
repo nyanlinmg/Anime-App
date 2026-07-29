@@ -1,5 +1,10 @@
+import { Button } from "@/components/ui/button";
 import { getAnimeDetail } from "@/services/jikan"
 import { notFound } from "next/navigation";
+
+import { Heart as HeartIcon, Video } from "lucide-react";
+import { useApp } from "@/provider/AppProvider";
+import WatchlistActions from "@/components/WatchListActions";
 
 export default async function AnimeDetail({
     params,
@@ -8,6 +13,7 @@ export default async function AnimeDetail({
 }) {
     const { id } = await params;
     const anime = await getAnimeDetail(Number(id));
+    console.log(anime);
 
     if(!anime) {
         return (
@@ -54,11 +60,13 @@ export default async function AnimeDetail({
                         <p className="text-gray-300 text-sm mt-4 max-w-2xl">
                             {anime?.synopsis ?? "No synopsis available."}
                         </p>
+
+                        <WatchlistActions />
                     </div>
                 </div>
             </div>
 
-            <div className="mt-10 px-8 py-5 border mb-5 text-4xl font-semibold tracking-wider">
+            <div className="mt-10 px-8 py-5 mb-5 text-4xl font-semibold tracking-wider">
                 <h1 className="ms-2">More Detail</h1>
 
                 <div className="mt-5 font-mono grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -75,42 +83,150 @@ export default async function AnimeDetail({
 
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Year</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.year}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.year ?? "N/A"}</h6>
+                        </div>
+
+                        <div className="p-2">
+                            <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Producers</h6>
+                            <h6 className="text-sm font-semibold flex flex-wrap gap-2 mt-3 text-mist-300">
+                                {anime?.producers?.map((producer) => (
+                                    <span
+                                        key={producer.mal_id}
+                                        className="text-[12px] px-3 py-1 rounded-full bg-mist-800 border border-gray-600 text-mist-400"
+                                    >
+                                        {producer.name}
+                                    </span>
+                                ))}
+
+                                {!anime?.producers?.length && "N/A"}
+                            </h6>
                         </div>
                     </div>
 
                     <div className="p-3 border border-white/20 rounded-lg w-full bg-white/10 backdrop-blur-xl shadow-lg shadow-black/20">
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Source</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.source}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.source ?? "N/A"}</h6>
                         </div>
 
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Duration</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.duration}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.duration ?? "N/A"}</h6>
                         </div>
 
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Season</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.season}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.season ?? "N/A"}</h6>
                         </div>
+
+                        <div className="p-2">
+                            <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Genres</h6>
+                            <h6 className="text-sm font-semibold flex flex-wrap gap-2 mt-3 text-mist-300">
+                                {anime?.genres?.map((genre) => (
+                                    <span
+                                        key={genre.mal_id}
+                                        className="text-[12px] px-3 py-1 rounded-full bg-mist-800 border border-gray-600 text-mist-400"
+                                    >
+                                        {genre.name}
+                                    </span>
+                                ))}
+
+                                {!anime?.genres?.length && "N/A"}
+                            </h6>
+                        </div>
+
                     </div>
 
                     <div className="p-3 border border-white/20 rounded-lg w-full bg-white/10 backdrop-blur-xl shadow-lg shadow-black/20">
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Rating</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.rating}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.rating ?? "N/A"}</h6>
                         </div>
 
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Rank</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.rank}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.rank ?? "N/A"}</h6>
                         </div>
 
                         <div className="p-2">
                             <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Popularity</h6>
-                            <h6 className="text-sm font-semibold text-mist-300">{anime?.popularity}</h6>
+                            <h6 className="text-sm font-semibold text-mist-300">{anime?.popularity ?? "N/A"}</h6>
                         </div>
+
+                        <div className="p-2">
+                            <h6 className="text-[16px] font-semibold text-mist-400 mb-1">Studios</h6>
+                            <h6 className="text-sm font-semibold flex flex-wrap gap-2 mt-3 text-mist-300">
+                                {anime?.studios?.map((studio) => (
+                                    <span
+                                        key={studio.mal_id}
+                                        className="text-[12px] px-3 py-1 rounded-full bg-mist-800 border border-gray-600 text-mist-400"
+                                    >
+                                        {studio.name}
+                                    </span>
+                                ))}
+
+                                {!anime?.studios?.length && "N/A"}
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className=" px-8 py-3 text-4xl tracking-widest mx-5 mb-5 border-t-gray-600 rounded-lg">
+                <h1 className="flex items-center gap-3 mb-3">Trailer <Video size="40"/> </h1>
+
+                <div className="flex flex-col md:flex-row gap-6">
+                    {anime?.trailer?.embed_url ? (
+                        <div className="w-180 h-100 border shrink-0">
+                            <iframe src={anime?.trailer?.embed_url} className="w-full h-full" title="trailer" allowFullScreen />
+                        </div>
+                    ): (
+                        <p className="text-[18px] text-gray-400">Trailer is not available</p>
+                    )}
+
+                    <div className="flex-1 font-mono normal-case tracking-normal">
+                        <h6 className="text-[16px] font-semibold text-mist-400 mb-2">Opening</h6>
+                        {anime?.theme?.openings?.map((op, i) => (
+                            <p key={i} className="text-sm text-mist-300 mb-3">{op}</p>
+                        ))}
+
+                        {!anime?.theme?.openings?.length && <p className="text-sm text-gray-500">N/A</p>}
+
+                        <h6 className="text-[16px] font-semibold text-mist-400 mb-2 mt-4">Ending</h6>
+                        {anime?.theme?.endings?.map((ed, i) => (
+                            <p key={i} className="text-sm text-mist-300 mb-3">{ed}</p>
+                        ))}
+
+                        {!anime?.theme?.endings?.length && <p className="text-sm text-gray-500">N/A</p>}
+
+                        <h6 className="text-[16px] font-semibold text-mist-400 mb-2 mt-4">Themes</h6>
+                        <div className="flex gap-2">
+                            {anime?.themes?.map((theme) => (
+                                <span
+                                    key={theme.mal_id}
+                                    className="text-[12px] px-3 py-1 rounded-full bg-mist-800 border border-gray-600 text-mist-400"
+                                >
+                                    {theme.name}
+                                </span>
+                            ))}
+
+                            {!anime?.themes?.length && <p className="text-sm text-gray-500">N/A</p>}
+                        </div>
+
+                        <h6 className="text-[16px] font-semibold text-mist-400 mb-2 mt-4">Themes</h6>
+                        <div className="flex gap-2">
+                            {anime?.demographics?.map((demo) => (
+                                <span
+                                    key={demo.mal_id}
+                                    className="text-[12px] px-3 py-1 rounded-full bg-mist-800 border border-gray-600 text-mist-400"
+                                >
+                                    {demo.name}
+                                </span>
+                            ))}
+
+                            {!anime?.demographics?.length && <p className="text-sm text-gray-500">N/A</p>}
+                        </div>
+
                     </div>
                 </div>
             </div>
