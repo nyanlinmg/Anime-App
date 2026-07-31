@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { getAnimeDetail } from "@/services/jikan"
+import { getAnimeCharacters, getAnimeDetail } from "@/services/jikan"
 import { notFound } from "next/navigation";
 
 import { Heart as HeartIcon, Video } from "lucide-react";
 import { useApp } from "@/provider/AppProvider";
 import WatchlistActions from "@/components/WatchListActions";
+import EpisodeList from "@/components/EpisodeList";
+import CharacterList from "@/components/CharacterList";
 
 export default async function AnimeDetail({
     params,
@@ -13,7 +15,8 @@ export default async function AnimeDetail({
 }) {
     const { id } = await params;
     const anime = await getAnimeDetail(Number(id));
-    console.log(anime);
+    const character = await getAnimeCharacters(Number(id));
+    console.log(character)
 
     if(!anime) {
         return (
@@ -173,11 +176,11 @@ export default async function AnimeDetail({
             </div>
 
             <div className=" px-8 py-3 text-4xl tracking-widest mx-5 mb-5 border-t-gray-600 rounded-lg">
-                <h1 className="flex items-center gap-3 mb-3">Trailer <Video size="40"/> </h1>
+                <h1 className="flex items-center gap-5 mb-3">Trailer <Video size="40"/> </h1>
 
-                <div className="flex flex-col md:flex-row gap-6">
+                <div className="flex flex-col xl:flex-row gap-6">
                     {anime?.trailer?.embed_url ? (
-                        <div className="w-180 h-100 border shrink-0">
+                        <div className="lg:w-180 lg:h-100 md:h-100 h-80 border shrink-0">
                             <iframe src={anime?.trailer?.embed_url} className="w-full h-full" title="trailer" allowFullScreen />
                         </div>
                     ): (
@@ -229,6 +232,16 @@ export default async function AnimeDetail({
 
                     </div>
                 </div>
+            </div>
+
+            <div className="px-8 py-3 mx-5 mb-10">
+                <h1 className="text-4xl tracking-widest mb-5">Episodes</h1>
+                <EpisodeList animeId={Number(id)} />
+            </div>
+
+            <div className="px-8 py-3 mx-5 mb-10">
+                <h1 className="text-4xl tracking-widest mb-5">Characters</h1>
+                <CharacterList character={character} />
             </div>
 
         </div>

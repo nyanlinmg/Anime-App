@@ -74,6 +74,50 @@ export type OtherJikanType = {
     url: string
 }
 
+export type CharacterType = {
+    character : {
+        mal_id: number,
+        url: string,
+        images: {
+            jpg: {
+                image_url: string,
+                small_image_url: string
+            }
+        }
+        name: string,
+    }
+    role: string,
+    voice_actors: VoiceActorType[]
+}
+
+export type VoiceActorType = {
+    person : {
+        mal_id: number,
+        url: string,
+        images: {
+            jpg: {
+                image_url: string
+            }
+        },
+        name: string
+    },
+    language: string
+}
+
+export type EpisodeType = {
+    mal_id: number,
+    url: string,
+    title: string,
+    title_japanese: string,
+    title_romanji: string,
+    aired: string | null,
+    score: number | null,
+    filler: boolean,
+    recap: boolean,
+    forum_url: string
+
+}
+
 export type MangaType = {
     mal_id : string,
     url: string,

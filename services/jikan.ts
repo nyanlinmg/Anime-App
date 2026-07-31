@@ -1,10 +1,60 @@
-import { AnimeType, MangaType } from "@/types/global";
+import { AnimeType, CharacterType, EpisodeType, MangaType } from "@/types/global";
 import next from "next";
 
 const BASE_URL = "https://api.jikan.moe/v4";
 
 interface JikanResponse {
     data: AnimeType[]
+}
+
+interface EpisodesResponse {
+    data: EpisodeType[],
+    pagination: {
+        last_visible_page: number,
+        has_next_page: boolean
+    }
+}
+
+export async function getAnimeCharacters(id: number) : Promise<CharacterType[]> {
+    try {
+
+        const res = await fetch(`${BASE_URL}/anime/${id}/characters`, {
+            next: {revalidate: 3600}
+        });
+
+        if(!res.ok) {
+            return [];
+        }
+
+        const {data} = await res.json();
+
+        return data;
+
+    }catch {
+        return [];
+    }
+}
+
+export async function getAnimeEpisodes(id: number, page = 1) : Promise<EpisodesResponse> {
+    try {
+        const res = await fetch(`${BASE_URL}/anime/${id}/episodes?page=${page}`, {
+            next: {revalidate: 3600}
+        });
+
+        if(!res.ok) {
+            return { data: [], pagination: { last_visible_page: 1, has_next_page: false}}
+        }
+
+        const json = await res.json();
+
+        return {
+            data: json.data ?? [],
+            pagination: json.pagination ?? { last_visible_page: 1, has_next_page: false}
+        }
+
+    } catch {
+        return {data: [], pagination: { last_visible_page: 1, has_next_page: false}}
+    }
 }
 
 export async function getAnimeDetail(id: number) : Promise<AnimeType | null> {
