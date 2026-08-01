@@ -74,6 +74,20 @@ export type OtherJikanType = {
     url: string
 }
 
+export type StaffType = {
+    person : {
+        mal_id: number,
+        url: string,
+        images : {
+            jpg : {
+                image_url : string
+            }
+        },
+        name: string
+    },
+    positions: string[]
+}
+
 export type CharacterType = {
     character : {
         mal_id: number,

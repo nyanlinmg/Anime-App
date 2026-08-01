@@ -10,7 +10,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 4;
 
 export default function CharacterList({ character }: { character: CharacterType[] }) {
     const [page, setPage] = useState(1);
@@ -27,7 +27,7 @@ export default function CharacterList({ character }: { character: CharacterType[
 
     return (
         <div>
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
                 {currentCharacter?.map((entry) => {
                     const japaneseVA = entry.voice_actors?.find(
                         (va) => va.language === "Japanese"
@@ -35,11 +35,11 @@ export default function CharacterList({ character }: { character: CharacterType[
 
                     return (
                         <div
-                            className="border flex items-center justify-between"
+                            className="sm:flex items-center border-2 border-mist-700 justify-between bg-mist-900"
                             key={entry.character.mal_id}
                         >
-                            <div className="border w-full flex gap-3">
-                                <div className="w-70 h-45">
+                            <div className=" w-full flex gap-3 mb-2 sm:mb-0">
+                                <div className="w-full h-50">
                                     {
                                         entry?.character?.images?.jpg?.image_url ? (
                                             <img
@@ -56,20 +56,20 @@ export default function CharacterList({ character }: { character: CharacterType[
                                         )
                                     }
                                 </div>
-                                <div className="w-full">
-                                    <p className="font-semibold">{entry.character?.name}</p>
-                                    <p className="text-xs text-mist-500">{entry.role}</p>
+                                <div className="w-full mt-2">
+                                    <p className="font-semibold">{entry.character?.name ?? "N/A"}</p>
+                                    <p className="text-md text-mist-500">{entry.role ?? "N/A"}</p>
                                 </div>
                             </div>
 
-                            <div className="border w-full flex gap-3 text-end">
-                                <div className="w-full">
+                            <div className=" w-full flex gap-3 text-end">
+                                <div className="w-full mt-2">
                                     <p className="font-semibold">
                                         {japaneseVA?.person?.name ?? "N/A"}
                                     </p>
-                                    <p className="text-xs text-mist-500">Japanese VA</p>
+                                    <p className="text-md text-mist-500">Japanese VA</p>
                                 </div>
-                                <div className="w-70 h-45">
+                                <div className="w-full h-50">
                                     {japaneseVA?.person?.images?.jpg?.image_url ? (
                                         <img
                                             className="w-full h-full object-cover"

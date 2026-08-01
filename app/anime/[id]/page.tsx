@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { getAnimeCharacters, getAnimeDetail } from "@/services/jikan"
+import { getAnimeCharacters, getAnimeDetail, getAnimeStaff } from "@/services/jikan"
 import { notFound } from "next/navigation";
 
 import { Heart as HeartIcon, Video } from "lucide-react";
@@ -7,6 +7,7 @@ import { useApp } from "@/provider/AppProvider";
 import WatchlistActions from "@/components/WatchListActions";
 import EpisodeList from "@/components/EpisodeList";
 import CharacterList from "@/components/CharacterList";
+import StaffList from "@/components/StaffList";
 
 export default async function AnimeDetail({
     params,
@@ -16,7 +17,8 @@ export default async function AnimeDetail({
     const { id } = await params;
     const anime = await getAnimeDetail(Number(id));
     const character = await getAnimeCharacters(Number(id));
-    console.log(character)
+    const staff = await getAnimeStaff(Number(id));
+    console.log(staff);
 
     if(!anime) {
         return (
@@ -244,6 +246,10 @@ export default async function AnimeDetail({
                 <CharacterList character={character} />
             </div>
 
+            <div className="px-8 py-3 mx-5 mb-10">
+                <h1 className="text-4xl tracking-widest mb-5">Staff</h1>
+                <StaffList staff={staff} />
+            </div>
         </div>
     )
 }

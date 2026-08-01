@@ -1,4 +1,4 @@
-import { AnimeType, CharacterType, EpisodeType, MangaType } from "@/types/global";
+import { AnimeType, CharacterType, EpisodeType, MangaType, StaffType } from "@/types/global";
 import next from "next";
 
 const BASE_URL = "https://api.jikan.moe/v4";
@@ -12,6 +12,26 @@ interface EpisodesResponse {
     pagination: {
         last_visible_page: number,
         has_next_page: boolean
+    }
+}
+
+export async function getAnimeStaff(id: number) : Promise<StaffType[]> {
+    try {
+
+        const res = await fetch(`${BASE_URL}/anime/${id}/staff`, {
+            next: {revalidate: 3600}
+        });
+
+        if(!res.ok) {
+            return [];
+        }
+
+        const {data} = await res.json();
+
+        return data;
+
+    } catch {
+        return [];
     }
 }
 
