@@ -59,7 +59,10 @@ export type AnimeType = {
     year: string,
     producers: OtherJikanType[],
     studios: OtherJikanType[],
-    genres: OtherJikanType[]
+    genres: OtherJikanType[],
+    relations: relationType[],
+    characters: CharacterType[],
+    staff: StaffType[]
 }
 
 export type relationType = {
@@ -68,7 +71,7 @@ export type relationType = {
 }
 
 export type OtherJikanType = {
-    mal_id: string,
+    mal_id: number,
     type: string,
     name: string,
     url: string
