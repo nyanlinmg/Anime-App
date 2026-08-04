@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { getAnimeCharacters, getAnimeDetail, getAnimeRelation, getAnimeStaff } from "@/services/jikan"
+import { getAnimeCharacters, getAnimeDetail, getAnimeRecommendations, getAnimeRelation, getAnimeStaff } from "@/services/jikan"
 import { notFound } from "next/navigation";
 
 import { Heart as HeartIcon, Video } from "lucide-react";
@@ -9,6 +9,7 @@ import EpisodeList from "@/components/EpisodeList";
 import CharacterList from "@/components/CharacterList";
 import StaffList from "@/components/StaffList";
 import AnimeRelation from "@/components/AnimeRelation";
+import AnimeRecommendation from "@/components/AnimeRecommendation";
 
 export default async function AnimeDetail({
     params,
@@ -19,6 +20,8 @@ export default async function AnimeDetail({
     const anime = await getAnimeDetail(Number(id));
     const character = await getAnimeCharacters(Number(id));
     const staff = await getAnimeStaff(Number(id));
+    const relation = await getAnimeRelation(Number(id));
+    const recommendation = await getAnimeRecommendations(Number(id));
 
     if(!anime) {
         return (
@@ -254,6 +257,11 @@ export default async function AnimeDetail({
             <div className="px-8 py-3 mx-5 mb-10">
                 <h1 className="text-4xl tracking-widest mb-5">Relations</h1>
                 <AnimeRelation relation={anime?.relations ?? []} />
+            </div>
+
+            <div className="px-8 py-3 mx-5 mb-10">
+                <h1 className="text-4xl tracking-widest mb-5">Recommendations</h1>
+                <AnimeRecommendation recommendation={recommendation} />
             </div>
         </div>
     )
