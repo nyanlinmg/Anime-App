@@ -209,3 +209,23 @@ export async function getPopularNow() : Promise<AnimeType[]> {
         return [];
     }
 }
+
+// manga
+
+export async function getMangaDetail(id: number): Promise<MangaType | null> {
+    try {
+        const res = await fetch(`${BASE_URL}/manga/${id}`, {
+            method: 'GET',
+            next: { revalidate: 3600 }
+        });
+
+        if (!res.ok) {
+            return null;
+        }
+
+        const { data } = await res.json();
+        return data;
+    } catch (err) {
+        return null;
+    }
+}

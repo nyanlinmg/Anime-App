@@ -1,5 +1,7 @@
+"use client"
+
 import { RecommendationType } from "@/types/global";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import {
     Carousel,
     CarouselContent,
@@ -11,6 +13,18 @@ import {
 export default function AnimeRecommendation({ recommendation }: { recommendation: RecommendationType[] }) {
     if (!recommendation?.length) {
         return <p className="text-sm text-gray-500">N/A</p>;
+    }
+
+    function LinkLoadingOverlay() {
+        const { pending } = useLinkStatus();
+    
+        if (!pending) return null;
+    
+        return (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-lg z-10">
+                <span className="text-white text-sm">Loading...</span>
+            </div>
+        );
     }
 
     return (
@@ -33,6 +47,8 @@ export default function AnimeRecommendation({ recommendation }: { recommendation
                             </div>
 
                             <p className="text-[16px] text-mist-300 mt-2 line-clamp-2">{rec.entry.title}</p>
+
+                            <LinkLoadingOverlay />
                         </Link>
                     </CarouselItem>
                 ))}

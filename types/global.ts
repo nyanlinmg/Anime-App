@@ -162,7 +162,7 @@ export type MangaType = {
             image_url : string
         }
     },
-    aired: {
+    published: {
         from: string,
         to: string,
         prop: {
@@ -176,8 +176,8 @@ export type MangaType = {
                 month: number,
                 year: number
             },
-            string: string
         }
+        string: string
     },
     approved : boolean,
     title_english : string,
@@ -194,7 +194,10 @@ export type MangaType = {
     synopsis : string,
     background : string,
     authors : OtherJikanType[],
-    genres : OtherJikanType[]
+    genres : OtherJikanType[],
+    themes: OtherJikanType[],
+    relations: relationType[],
+    serializations: OtherJikanType[]
 }
 
 export type UserType = {

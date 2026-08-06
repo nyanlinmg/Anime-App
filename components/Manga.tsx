@@ -3,25 +3,43 @@
 import { AnimeType, MangaType } from "@/types/global";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import Link, { useLinkStatus } from "next/link";
 
 export default function Manga({ manga }: { manga: MangaType }) {
     const isSmallScreen = useMediaQuery("(max-width: 640px)");
 
+    function LinkLoadingOverlay() {
+        const { pending } = useLinkStatus();
+    
+        if (!pending) return null;
+    
+        return (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-lg z-10">
+                <span className="text-white text-sm">Loading...</span>
+            </div>
+        );
+    }
+    
+
     return (
         <HoverCard openDelay={150} closeDelay={100}>
             <HoverCardTrigger asChild>
-                <div className="w-80 sm:w-full m-auto overflow-hidden cursor-pointer">
-                    <img
-                        className="w-full rounded-lg h-85 sm:h-75 md:h-70 aspect-3/3"
-                        src={manga?.images?.jpg?.image_url}
-                        alt={manga?.title_english}
-                    />
+                <Link href={`/manga/${manga?.mal_id}`}>
+                    <div className="w-80 sm:w-full m-auto overflow-hidden cursor-pointer">
+                        <img
+                            className="w-full rounded-lg h-85 sm:h-75 md:h-70 aspect-3/3"
+                            src={manga?.images?.jpg?.image_url}
+                            alt={manga?.title_english}
+                        />
 
-                    <div className="mt-2 px-3">
-                        <p className="text-lg">{manga?.title_english}</p>
-                        <small className="text-xs text-gray-400">{manga?.title_japanese}</small>
+                        <div className="mt-2 px-3">
+                            <p className="text-lg">{manga?.title_english}</p>
+                            <small className="text-xs text-gray-400">{manga?.title_japanese}</small>
+                        </div>
                     </div>
-                </div>
+
+                    <LinkLoadingOverlay />
+                </Link>
             </HoverCardTrigger>
 
             <HoverCardContent
