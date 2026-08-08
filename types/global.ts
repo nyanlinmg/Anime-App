@@ -1,3 +1,5 @@
+import { number } from "framer-motion"
+
 export type AnimeType = {
     mal_id: string,
     url: string,
@@ -104,6 +106,57 @@ export type StaffType = {
         name: string
     },
     positions: string[]
+}
+
+export type CharacterFullType = {
+    mal_id : number,
+    url: string,
+    images : {
+        jpg: {
+            image_url: string,
+            small_image_url: string
+        }
+    },
+    name: string,
+    name_kanji: string,
+    nicknames: string[],
+    favorites: number,
+    about: string,
+    anime: AnimeTypeForChar[],
+    manga: MangaTypeForChar[],
+    voices: VoiceActorType[]
+}
+
+export type MangaTypeForChar = {
+    role: string,
+    manga: {
+        mal_id: number,
+        url: string,
+        images: {
+            jgp: {
+                image_url: string,
+                small_image_url: string,
+                large_image_url: string
+            }
+        },
+        title: string
+    }
+}
+
+export type AnimeTypeForChar = {
+    role: string,
+    anime: {
+        mal_id: number,
+        url: string,
+        images: {
+            jgp: {
+                image_url: string,
+                small_image_url: string,
+                large_image_url: string
+            }
+        },
+        title: string
+    }
 }
 
 export type CharacterType = {

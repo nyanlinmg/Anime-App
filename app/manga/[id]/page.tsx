@@ -69,22 +69,14 @@ export default async function MangaDetailPage({ params }: PageProps) {
                     </div>
 
                     {/* Genres / Themes */}
-                    {(manga.genres?.length > 0 || manga.themes?.length > 0) && (
+                    {(manga.genres?.length > 0) && (
                         <div className="flex flex-wrap gap-2">
                             {manga.genres?.map((g) => (
                                 <span
                                     key={g.mal_id}
-                                    className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20"
+                                    className="text-xs px-3 py-1 rounded-full bg-primary/10 text-white border border-mist-600"
                                 >
                                     {g.name}
-                                </span>
-                            ))}
-                            {manga.themes?.map((t) => (
-                                <span
-                                    key={t.mal_id}
-                                    className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-muted-foreground"
-                                >
-                                    {t.name}
                                 </span>
                             ))}
                         </div>
