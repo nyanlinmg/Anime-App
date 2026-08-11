@@ -9,6 +9,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import Link, { useLinkStatus } from "next/link";
 
 const ITEMS_PER_PAGE = 4;
 
@@ -16,6 +17,18 @@ export default function CharacterList({ character }: { character: CharacterType[
     const [page, setPage] = useState(1);
 
     const limitedCharacters = character.slice(0, 50);
+
+    function LinkLoadingOverlay() {
+        const {pending} = useLinkStatus();
+
+        if(!pending) return null;
+
+        return (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-lg z-10">
+                <span className="text-white text-sm">Loading...</span>
+            </div>
+        )
+    }
 
     if (!character.length) {
         return <p className="text-[18px] text-gray-500">Characters are not available.</p>;
@@ -40,21 +53,25 @@ export default function CharacterList({ character }: { character: CharacterType[
                         >
                             <div className=" w-full flex gap-3 mb-2 sm:mb-0">
                                 <div className="w-full h-50">
-                                    {
-                                        entry?.character?.images?.jpg?.image_url ? (
-                                            <img
-                                                className="w-full h-full object-cover"
-                                                src={entry.character?.images?.jpg?.image_url}
-                                                alt={entry.character?.name}
-                                            />
-                                        ) : (
-                                            <img
-                                                className="w-full h-full object-cover"
-                                                src="/no_profile.svg"
-                                                alt="character not found"
-                                            />
-                                        )
-                                    }
+                                    <Link title="click to see more details" href={`/character/${entry.character?.mal_id}`}>
+                                        {
+                                            entry?.character?.images?.jpg?.image_url ? (
+                                                <img
+                                                    className="w-full h-full object-cover"
+                                                    src={entry.character?.images?.jpg?.image_url}
+                                                    alt={entry.character?.name}
+                                                />
+                                            ) : (
+                                                <img
+                                                    className="w-full h-full object-cover"
+                                                    src="/no_profile.svg"
+                                                    alt="character not found"
+                                                />
+                                            )
+                                        }
+
+                                        <LinkLoadingOverlay />
+                                    </Link>
                                 </div>
                                 <div className="w-full mt-2">
                                     <p className="font-semibold">{entry.character?.name ?? "N/A"}</p>

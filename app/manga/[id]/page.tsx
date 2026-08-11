@@ -131,7 +131,7 @@ export default async function MangaDetailPage({ params }: PageProps) {
 function Stat({ label, value }: { label: string; value?: string }) {
     if (!value || value === "null" || value === "0") return null;
     return (
-        <div className="flex flex-col items-center px-4 py-2 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md min-w-[80px]">
+        <div className="flex flex-col items-center px-4 py-2 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md min-w-20">
             <span className="text-sm font-semibold">{value}</span>
             <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</span>
         </div>

@@ -1,4 +1,4 @@
-import { AnimeType, CharacterType, EpisodeType, MangaType, RecommendationType, relationType, StaffType } from "@/types/global";
+import { AnimeType, CharacterFullType, CharacterType, EpisodeType, MangaType, RecommendationType, relationType, StaffType } from "@/types/global";
 import next from "next";
 
 const BASE_URL = "https://api.jikan.moe/v4";
@@ -226,6 +226,25 @@ export async function getMangaDetail(id: number): Promise<MangaType | null> {
         const { data } = await res.json();
         return data;
     } catch (err) {
+        return null;
+    }
+}
+
+// character
+
+export async function getCharactersDetail(id: number) : Promise<CharacterFullType | null> {
+    try {
+        const res = await fetch(`${BASE_URL}/characters/${id}`, {
+            next: {revalidate: 3600}
+        });
+
+        if (!res.ok) {
+            return null;
+        }
+
+        const { data } = await res.json();
+        return data;
+    }catch (err) {
         return null;
     }
 }
